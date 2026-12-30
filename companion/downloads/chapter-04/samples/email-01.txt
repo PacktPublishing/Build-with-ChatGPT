@@ -1,0 +1,6 @@
+FICTIONAL TEST RECORD — WS-01
+From: Alex Morgan <alex@example.invalid>
+To: Website Team <studio@example.invalid>
+Date: Tuesday, January 5, 2027
+Subject: Homepage delivery
+Thanks for the schedule. We are expecting the homepage on Friday, January 8. The design still needs our sign-off.

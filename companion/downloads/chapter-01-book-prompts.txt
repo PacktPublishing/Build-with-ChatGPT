@@ -1,0 +1,11 @@
+Chapter 1 — Book prompts
+Copy the prompt text below its label.
+
+--- Book prompt 01 ---
+Help me find a movie that fits my mood. First ask what mood I am in, then suggest three movies with one short reason for each.
+
+--- Book prompt 02 ---
+Help me write a an email responding to a angry customer who wants a refund because they are unhappy with our services. Thank them for using the product and that you understand their frustration and what can we do to help.
+
+--- Book prompt 03 ---
+I'm not happy with this message. I want to make sure they understand that this is something we would like to address and that we will give them a full refund without pressuring them to provide feedback.

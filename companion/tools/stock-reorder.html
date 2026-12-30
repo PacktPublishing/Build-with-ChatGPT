@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Stock Reorder Checker | Building with AI for Business</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8f2fa;background:#071322;color-scheme:dark;--muted:#a6bbc9;--line:#314859;--accent:#6be2d4;--surface:#102337;--field:#091a2b;--warn:#ffc6bb}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(1rem,4vw,4rem) 0;line-height:1.55;background:radial-gradient(ellipse at top left,#153e47,transparent 38rem),#071322}
+main{width:min(72rem,calc(100% - 2rem));margin:auto}
+.kicker{color:var(--accent);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin:0}
+h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.052em;line-height:1.07;margin:.5rem 0 .75rem}
+.intro,summary+ p{color:var(--muted);max-width:60ch}
+.toolbar{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}
+button{font:inherit;font-weight:700;padding:.57rem .9rem;border:1px solid var(--line);border-radius:.64rem;color:#e8f2fa;background:var(--surface);cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:#071322;border-color:var(--accent)}
+.primary:hover{background:#9ef0e5}
+fieldset{margin:0 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface);min-width:0}
+legend{font-weight:800;color:var(--accent);padding:0 .5rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.75rem),1fr));gap:.85rem}
+label{display:block;font-size:.84rem;font-weight:700}
+input{display:block;margin-top:.3rem;width:100%;min-height:44px;padding:.55rem .6rem;background:var(--field);border:1px solid var(--line);border-radius:.45rem;color:#e8f2fa;font:inherit}
+[aria-invalid=true]{border-color:var(--warn)}
+.error{color:var(--warn);font-size:.83rem;margin:.25rem 0 0}
+.error:empty{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.result{margin:.9rem 0 0;padding:.6rem .75rem;border-radius:.55rem;background:var(--field);color:#def8f7;overflow-wrap:anywhere}
+.details{margin-top:1.4rem;border-top:1px solid var(--line);padding:.9rem 0;color:var(--muted)}
+summary{color:#e8f2fa;cursor:pointer;width:fit-content}
+#status{min-height:1.55em;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Building with AI for Business · Chapter 2</p>
+<h1>Stock Reorder Checker</h1>
+<p class="intro">See how much stock will be left after open orders and commitments, and how many units to reorder if you fall below your minimum.</p>
+</header>
+<form id="checker" novalidate aria-describedby="instructions">
+<p id="instructions">Enter whole numbers of zero or more. Only fill the rows you want to check. Item names are optional.</p>
+<div class="toolbar">
+<button type="submit" class="primary">Check stock</button>
+<button type="button" id="demo">Load demo rows</button>
+<button type="button" id="clear">Clear all</button>
+</div>
+<p id="status" role="status" aria-atomic="true"></p>
+<div id="rows"></div>
+<template id="row-template">
+<fieldset>
+<legend></legend>
+<div class="fields">
+<label>Item name <input data-key="item" type="text" maxlength="80" autocomplete="off" placeholder="Optional"></label>
+<label>On hand <input data-key="onHand" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="error" data-error="onHand"></span></label>
+<label>On order <input data-key="onOrder" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="error" data-error="onOrder"></span></label>
+<label>Committed <input data-key="committed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="error" data-error="committed"></span></label>
+<label>Minimum <input data-key="minimum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="error" data-error="minimum"></span></label>
+<label>Target <input data-key="target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="error" data-error="target"></span></label>
+</div>
+<p class="result" data-result hidden></p>
+</fieldset>
+</template>
+<noscript>This offline checker needs JavaScript enabled in your browser.</noscript>
+</form>
+<details class="details">
+<summary>How the calculation works</summary>
+<p>Projected stock = on hand + on order − committed. Negative projected stock is allowed. If projected stock is below the minimum, reorder target − projected stock. If it meets or exceeds the minimum, reorder zero.</p>
+</details>
+</main>
+<script>
+'use strict';
+const keys=['onHand','onOrder','committed','minimum','target'];
+const demoRows=[
+  {item:'Labels',onHand:12,onOrder:4,committed:9,minimum:10,target:20},
+  {item:'Boxes',onHand:8,onOrder:5,committed:3,minimum:10,target:24},
+  {item:'Bags',onHand:2,onOrder:0,committed:5,minimum:4,target:12}
+];
+// Keep the integer calculation separate from the UI so the same rules can be tested directly.
+function calculate(input){
+  const values={},errors={};
+  for(const key of keys){
+    const raw=String(input[key]??'').trim();
+    if(!raw) errors[key]='Enter a value.';
+    else if(!/^\d+$/.test(raw)) errors[key]='Enter a whole number of zero or more.';
+    else if(!Number.isSafeInteger(Number(raw))) errors[key]='This number is too large.';
+    else values[key]=Number(raw);
+  }
+  if(values.target!==undefined&&values.minimum!==undefined&&values.target<values.minimum)
+    errors.target='Target must be at least the minimum.';
+  if(Object.keys(errors).length) return {errors};
+  const {onHand,onOrder,committed,minimum,target}=values;
+  // Use exact arithmetic even when a sum or the reorder quantity passes the safe input range.
+  const projected=BigInt(onHand)+BigInt(onOrder)-BigInt(committed);
+  const quantity=projected<BigInt(minimum)?BigInt(target)-projected:0n;
+  return {projected,quantity};
+}
+
+const form=document.querySelector('#checker');
+const list=document.querySelector('#rows');
+const template=document.querySelector('#row-template');
+const status=document.querySelector('#status');
+const number=new Intl.NumberFormat('en-US');
+let rows=[];
+for(let i=0;i<3;i++){
+  const row=template.content.firstElementChild.cloneNode(true);
+  row.querySelector('legend').textContent='Item '+(i+1);
+  for(const key of keys){
+    const error=row.querySelector('[data-error="'+key+'"]');
+    error.id='error-'+i+'-'+key;
+    row.querySelector('[data-key="'+key+'"]').setAttribute('aria-describedby',error.id);
+  }
+  list.append(row);
+  rows.push(row);
+}
+function clearResult(row){
+  const result=row.querySelector('[data-result]');
+  result.hidden=true;
+  result.textContent='';
+  for(const key of keys){
+    row.querySelector('[data-key="'+key+'"]').removeAttribute('aria-invalid');
+    row.querySelector('[data-error="'+key+'"]').textContent='';
+  }
+}
+function setInputs(data=[]){
+  rows.forEach((row,i)=>{
+    clearResult(row);
+    for(const key of ['item',...keys]) row.querySelector('[data-key="'+key+'"]').value=data[i]?.[key]??'';
+  });
+}
+function evaluate({focusErrors=false}={}){
+  let checked=0,invalid=0,firstBad;
+  for(const [i,row] of rows.entries()){
+    clearResult(row);
+    const input={};
+    for(const key of ['item',...keys]) input[key]=row.querySelector('[data-key="'+key+'"]').value.trim();
+    if(!Object.values(input).some(Boolean)) continue;
+    const evaluated=calculate(input);
+    if(evaluated.errors){
+      invalid++;
+      for(const [key,message] of Object.entries(evaluated.errors)){
+        const field=row.querySelector('[data-key="'+key+'"]');
+        field.setAttribute('aria-invalid','true');
+        row.querySelector('[data-error="'+key+'"]').textContent=message;
+        firstBad??=field;
+      }
+      continue;
+    }
+    checked++;
+    const result=row.querySelector('[data-result]');
+    const {projected,quantity}=evaluated;
+    const name=input.item||'Item '+(i+1);
+    result.textContent=name+': Projected stock '+number.format(projected)+'; '+(quantity===0n?'reorder 0 (not needed).':'reorder '+number.format(quantity)+(quantity===1n?' unit.':' units.'));
+    result.hidden=false;
+  }
+  if(invalid) status.textContent=invalid+' '+(invalid===1?'row needs':'rows need')+' attention.'+(checked?' '+checked+' calculated.':'');
+  else status.textContent=checked?checked+' '+(checked===1?'row checked.':'rows checked.'):'Enter a row or load the demo rows to get started.';
+  if(focusErrors&&firstBad) firstBad.focus();
+}
+form.addEventListener('submit',event=>{event.preventDefault();evaluate({focusErrors:true});});
+form.addEventListener('input',event=>{
+  const row=event.target.closest('fieldset');
+  if(!row) return;
+  if(!row.querySelector('[data-result]').hidden||row.querySelector('[aria-invalid=true]')){
+    clearResult(row);
+    status.textContent='Inputs changed. Select Check stock to recalculate.';
+  }
+});
+document.querySelector('#demo').addEventListener('click',()=>{setInputs(demoRows);evaluate();});
+document.querySelector('#clear').addEventListener('click',()=>{setInputs();status.textContent='All inputs cleared.';rows[0].querySelector('[data-key="item"]').focus();});
+setInputs(demoRows);
+evaluate();
+</script>
+</body>
+</html>

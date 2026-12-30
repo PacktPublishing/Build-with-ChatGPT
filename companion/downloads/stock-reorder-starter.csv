@@ -1,0 +1,4 @@
+Item,On hand,On order,Committed,Minimum,Target
+Labels,12,4,9,10,20
+Boxes,8,5,3,10,24
+Bags,2,0,5,4,12

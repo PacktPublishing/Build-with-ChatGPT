@@ -1,0 +1,32 @@
+Chapter 6 — Book prompts
+Copy the prompt text below its label.
+
+--- Book prompt 01 ---
+Can you create a detailed specification for the idea we have discussed? Include the business requirements we've agreed on and give it to me as a Markdown document.
+
+--- Book prompt 02 ---
+Please review this document, and let's figure out how we're going to make it work from here.
+
+--- Book prompt 03 ---
+Read my attached rough idea or business requirements document, and interview me in a detailed, practical way about the business goal, current process, users, data, requirements, exceptions, approval rules, and what a successful first version should do. Ask one non-obvious question at a time and wait for my answer. Check my existing document first so you do not ask me anything I already answered. Present choices and tradeoffs in plain language when I need to decide. Do not assume unknown requirements. When we have enough information, summarize the agreed decisions and unresolved issues for my approval, then write a Markdown specification and a phased build plan with a visible acceptance check for each phase. Do not build anything yet.
+
+--- Book prompt 04 ---
+Based on this specification, I want to build this in phases. What is your recommendation for the build plan? Show me what should be included in each phase and what I need to be able to test before moving to the next phase.
+
+--- Book prompt 05 ---
+I am planning a small inquiry tracker for a fictional photography business. Review my current workflow and sample inquiries. Explain the actual problem in plain language and separate observed problems from possible improvements. Do not build anything yet.
+
+--- Book prompt 06 ---
+Map the workflow from initial inquiry to review, draft and owner follow-up. Identify fragile handoffs, where an inquiry could be missed or duplicated, and who needs to make decisions. Ask me for any missing details rather than assuming them.
+
+--- Book prompt 07 ---
+Define the smallest useful inquiry tracker for this workflow. Include required fields, statuses, a way to identify an unanswered inquiry, a duplicate-review rule with human confirmation, and missing-information handling. Do not add billing, CRM synchronization, customer portal, automatic messages or speculative features. Keep it understandable without code.
+
+--- Book prompt 08 ---
+Using the fictional sample records, write plain-language pass/fail checks for a complete inquiry, an incomplete inquiry, a true follow-up/duplicate, and a separate inquiry from a returning customer. Include a no-automatic-send boundary and require source preservation. Ask for owner review on ambiguous matches. Do not write code or modify any records.
+
+--- Book prompt 09 ---
+I missed a business requirement: [describe the missing requirement]. Review the specification and build plan. What needs to change to cover this requirement, and how can I verify that the change works?
+
+--- Book prompt 10 ---
+Create a concise private handoff document containing the agreed problem, current workflow, first-version scope, exclusions, fields, rules, test cases, unresolved decisions, and next step. Label it planning only. The business owner will review and approve it before delegating the build.

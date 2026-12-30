@@ -1,0 +1,17 @@
+Chapter 6 — Planning
+Companion practice prompts. Copy the text below its label.
+
+--- Companion prompt 01 — Define the problem ---
+I am planning a small inquiry tracker for a fictional photography business. Review my current workflow and sample inquiries. Explain the actual problem in plain language and separate observed problems from possible improvements. Do not build anything yet.
+
+--- Companion prompt 02 — Map handoffs ---
+Map the workflow from initial inquiry to review, draft and owner follow-up. Identify fragile handoffs, where an inquiry could be missed or duplicated, and who needs to make decisions. Ask me for any missing details rather than assuming them.
+
+--- Companion prompt 03 — Specify a small first version ---
+Define the smallest useful inquiry tracker for this workflow. Include required fields, statuses, a way to identify an unanswered inquiry, a duplicate-review rule with human confirmation, and missing-information handling. Do not add billing, CRM synchronization, customer portal, automatic messages or speculative features. Keep it understandable without code.
+
+--- Companion prompt 04 — Define acceptance checks ---
+Using the fictional sample records, write plain-language pass/fail checks for a complete inquiry, an incomplete inquiry, a true follow-up/duplicate, and a separate inquiry from a returning customer. Include a no-automatic-send boundary and require source preservation. Flag returning customers with different services or dates and ambiguous matches for owner review. Do not write code or modify any records.
+
+--- Companion prompt 05 — Prepare the build handoff ---
+Create a concise private handoff document containing the agreed problem, current workflow, first-version scope, exclusions, fields, rules, test cases, unresolved decisions, and next step. Label it planning only. The business owner will review and approve it before delegating the build.

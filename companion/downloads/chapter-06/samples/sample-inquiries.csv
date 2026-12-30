@@ -1,0 +1,5 @@
+source_id,received_date,customer,email,service,headcount,location,subject,relationship
+I-01,2027-01-05,Sam,sam@example.invalid,Team headshots,4,Studio,Team headshots,Initial
+I-02,2027-01-06,Jordan,jordan@example.invalid,Headshots,,Office,Office headshots,Initial
+I-03,2027-01-07,Sam,sam@example.invalid,Team headshots,4,Studio,Re: Team headshots,Follow-up to I-01
+I-04,2027-01-08,Casey,casey@example.invalid,Individual headshot,1,Studio,Individual headshot,Initial not entered

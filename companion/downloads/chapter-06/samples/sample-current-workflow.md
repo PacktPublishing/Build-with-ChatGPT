@@ -1,0 +1,2 @@
+# Fictional current workflow
+Bright Window Photography receives inquiries in email. Owner reads the inbox and manually adds a name, email, date, service, status and next step to a spreadsheet, when there is time. Follow-ups can be entered twice. An individual headshot inquiry was not entered while the owner was busy at a shoot. Owner drafts replies, checks current pricing and availability, and approves any outgoing response. Some inquiries omit required fields. There is no automatic emailing, booking or record merging. No automation currently runs.

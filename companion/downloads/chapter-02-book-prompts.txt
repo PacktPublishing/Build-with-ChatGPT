@@ -1,0 +1,51 @@
+Chapter 2 — Book prompts
+Copy the prompt text below its label.
+
+--- Book prompt 01 ---
+I want to free up time in my business. Ask me questions about the things I do every day, the tasks that frustrate me, and the tools I currently use. Help me explore ways to simplify my workflow. Before suggesting a solution, explain what you understand about my business requirements.
+
+--- Book prompt 02 ---
+I run a small plumbing business and spend a lot of time responding to requests for estimates. Give me five ideas for simplifying this process. Ask me about my current workflow before recommending a tool.
+
+--- Book prompt 03 ---
+Explain the difference between revenue and profit using a simple example from a small service business.
+
+--- Book prompt 04 ---
+Research the current requirements for a business license in my city. Ask me for my location and business type first, and include links to official sources so I can verify your answer.
+
+--- Book prompt 05 ---
+Create a monthly sales report using the sales data I've attached. Include a summary of total sales, a breakdown by service, and an Excel workbook that I can review and update.
+
+--- Book prompt 06 ---
+Review these sample customer inquiries and create a spreadsheet showing which customers need a follow-up. Include the customer's name, inquiry date, requested service, and current status. Do not contact any customers.
+
+--- Book prompt 07 ---
+Create a presentation using the information in these documents. Include an overview of the business, the problem we're trying to solve, and the proposed next steps. Make the presentation editable so I can review and update it.
+
+--- Book prompt 08 ---
+Build a tool that compares supplier price lists from CSV files. Match products by product code, show each supplier’s price, and highlight the lowest price for each item. Flag missing prices and uncertain matches for review. Let me download the comparison as a spreadsheet. Start with sample data and show me a working preview.
+
+--- Book prompt 09 ---
+Add search and filtering to the inquiry tracker. I want to search by customer name and filter by event date or status. Follow the existing design. Check that adding these features doesn’t break creating or updating an inquiry.
+
+--- Book prompt 10 ---
+When I change an inquiry’s status and refresh the page, it changes back. Investigate why the update isn’t being saved. Explain what you found, fix the cause, and test that the new status remains after refreshing.
+
+--- Book prompt 11 ---
+I have an Excel document that I cannot upload because it contains sensitive business information. I will explain how it works, including its columns, calculations, and the results it produces. Create a similar document using sample data so I can work through the same process without sharing the original.
+
+--- Book prompt 12 ---
+Create an Excel workbook using monthly sales data for a plumbing business. Include the date, service, quantity, price, and total for each sale. Add a monthly summary and a breakdown of sales by service. Create a report from the workbook and show the calculations used.
+
+--- Book prompt 13 ---
+Review the attached sales data. Create an Excel workbook with a Sales tab containing each transaction and a formula for its total. Create a Summary tab that shows total sales, total quantity, and revenue by service. Use formulas for the summary so it updates when I change quantities. Create a short monthly sales report using those results. Do not add services, taxes, or fees that are not in the sample data.
+
+--- Book prompt 14 ---
+This is an Excel document that I use for my business. I'd like to figure out how to turn it into a tool that I can use instead of working directly in Excel.
+Review the document, understand what it does, and give me some ideas on how we could create a tool that replicates its functionality.
+
+--- Book prompt 15 ---
+The monthly total does not update when I change the quantity on the Sales tab. Review the formulas on both tabs, correct the issue, and show me how I can test the updated workbook. Keep the original sample data intact.
+
+--- Book prompt 16 ---
+I have a quoting workbook for a hurricane shutter business. Review its calculations and explain how a salesperson uses it. Suggest a simple tool that allows a salesperson to enter quantities and an approved target gross profit margin, then see a customer-facing quote. Keep the original business rules and identify any questions you need answered before building anything.

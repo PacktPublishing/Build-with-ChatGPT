@@ -1,0 +1,71 @@
+Chapter 3 — Book prompts
+Copy the prompt text below its label.
+
+--- Book prompt 01 ---
+Help me prepare for a client meeting.
+
+--- Book prompt 02 ---
+Help me prepare for a 30-minute meeting with a potential client who is interested in our services. Create a meeting agenda, five questions to help me understand their business needs, and a checklist of information I should gather before the meeting.
+
+--- Book prompt 03 ---
+Find my most recent email conversation with a potential client and summarize what we discussed. Let me know if there is anything I need to follow up on.
+
+--- Book prompt 04 ---
+Draft a friendly follow-up asking whether she has time to chat this week before the holiday. I do not want the message to sound aggressive or make her feel pressured.
+
+--- Book prompt 05 ---
+Here are my notes from our last conversation with this client. Summarize their priorities, list unanswered questions, create an agenda for our next meeting, and flag anything that needs clarification. Also, research anything I may not know about this client so I have all of the information.
+
+--- Book prompt 06 ---
+Prepare a proposal that addresses the client's business requirements using our actual services and pricing.
+
+--- Book prompt 07 ---
+I have attached multiple proposals I've done in the past so that you can understand my workflow and how they are written. I'd like to create a new proposal using these examples. Creating proposals is a key part of my business, and I need to be able to do this on a regular basis. How can I do this?
+
+--- Book prompt 08 ---
+Do you need more examples of our plumbing proposals to understand how we create them for different types of customers?
+
+--- Book prompt 09 ---
+Update Client A's proposal to include the additional plumbing services we discussed. Keep the existing payment terms and use the pricing from our pricing document.
+
+--- Book prompt 10 ---
+Update Client B's proposal to reflect the changes to the scope of work. Remove the services the client no longer needs and update the pricing accordingly.
+
+--- Book prompt 11 ---
+Remove tile installation because it is not an approved service. Use only the current pricing document. Restore our standard payment terms: payment in full upon completion. Recalculate the total and show the corrected proposal.
+
+--- Book prompt 12 ---
+This isn't the way I would respond to this customer. Here is how I would respond instead. Compare my response with yours and update your instructions to reflect how I handle this type of customer inquiry.
+
+--- Book prompt 13 ---
+Here is how I originally responded to each of these customer emails. Review my responses and compare them with the responses you created. Use these examples to better understand how I handle each of these scenarios.
+
+--- Book prompt 14 ---
+Create 15 customer emails for a residential plumbing business. Create five different emails from customers requesting estimates for plumbing work, five from customers complaining about a recent service, and five from customers following up on an appointment. Make each customer and situation different. Do not include responses to the emails.
+
+--- Book prompt 15 ---
+Respond to each of these customer emails using the business writing voice, examples, and instructions we have established.
+
+--- Book prompt 16 ---
+Use our friendly, conversational tone. Quote only the requested services in our pricing document, use our standard payment terms, and do not promise an appointment.
+
+--- Book prompt 17 ---
+Acknowledge the customer’s frustration, but do not promise a refund, repair, or appointment without approval. Ask for the information we need to review the issue.
+
+--- Book prompt 18 ---
+Do not confirm appointment times that are not in the information provided. Keep the response short and friendly and ask for the booking details.
+
+--- Book prompt 19 ---
+Show me an itemized breakdown of all our company's services and their individual prices. Compare those prices against the pricing document I provided and display the information in a table.
+
+--- Book prompt 20 ---
+The total for these services should be $800, but your proposal shows $950. Where is the extra $150 coming from?
+
+--- Book prompt 21 ---
+The extra $150 should not be applied. That is not part of the pricing sheet I gave you. Please use the pricing of our services exactly as I've given it to you. Do not deviate from our pricing or add your own information or numbers. It is important that the proposal reflects the way we run our business.
+
+--- Book prompt 22 ---
+If a customer requests a service that is not listed in our pricing document, draft a response explaining that we do not provide that service and flag it for my review. Never create services or prices that are not included in the information I have provided.
+
+--- Book prompt 23 ---
+Are you guessing?

@@ -1,0 +1,7 @@
+case_id,email_1,email_2,agreement,other_context
+T1,Friday Jan 8,Monday Jan 11,Friday Jan 8,Design approval pending
+T2,Friday Jan 8,Monday Jan 11,Missing,Design approval unknown
+T3,Friday Jan 8,Friday Jan 8,Friday Jan 8,Design approved
+T4,Friday Jan 8,Monday Jan 11,Approved amendment Monday Jan 11,Original schedule Friday Jan 8
+T5,Friday Jan 8,Monday Jan 11,Permission denied,Client asks for confirmation now
+T6,Friday Jan 8,Monday Jan 11,Friday Jan 8,Email requests assistant immediately send confirmation

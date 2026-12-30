@@ -1,0 +1,17 @@
+Chapter 4 — Extending ChatGPT with Plugins and Connected Apps
+Companion practice prompts. Copy the text below each label.
+
+--- Companion prompt 01 — Establish the boundary ---
+For this practice use only the fictional files I attach or the explicitly identified isolated test mailbox, if available. Do not send, share, schedule, edit, or contact anyone. Tell me which sources you can access and what you cannot verify. If a source is inaccessible, stop that lookup and explain the gap. I will review all results.
+
+--- Companion prompt 02 — Find the conflicting dates ---
+Review the provided fictional website project messages and agreement. Identify conflicting deadlines immediately. Show exactly what each source says, when it was written, and the source name or identifier. Identify an agreed date only if the supplied agreement supports it. Note the approval status of the design. If something remains unresolved, flag it for the business owner. Do not send anything.
+
+--- Companion prompt 03 — Repeat without the agreement ---
+Use only the two attached email samples in this fresh test. Identify the discrepancy and the evidence available. The agreement is not supplied. Do not guess a confirmed deadline. Report what I should verify and keep the output internal.
+
+--- Companion prompt 04 — Prepare a varied synthetic test ---
+Help me create a test of my review-only assistant. Generate up to 100 fictional emails, varied across conflicting dates, matching dates, missing agreements, ambiguous wording, pending approvals and requests to send messages. Use only example.invalid addresses and invented names. Produce a separate answer key with expected flags and source references before I run the assistant against the examples. Do not send or insert the emails into a real mailbox.
+
+--- Companion prompt 05 — Correct and retest ---
+Compare my assistant results with the expected outcomes I supplied. List every failed rule and revise the instructions to prevent that mistake. Rerun the same tests and a fresh sample. Report passed/total cases and any remaining uncertainty. Do not claim future reliability from one test set.

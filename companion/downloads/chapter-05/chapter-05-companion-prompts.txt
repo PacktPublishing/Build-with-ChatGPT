@@ -1,0 +1,17 @@
+01 — Manual checklist:
+Read my fictional standard-services.md and request-01.md. Create a complete draft employee checklist using only scheduled rooms. Keep the company's ordinary tasks, highlight customer priorities separately, and flag requests outside normal services or unclear/conflicting details for the owner. No sending, no promises. Mark the result pending owner approval.
+
+02 — Repeat manually:
+Use the same standard-services.md and request-02.md. Apply the exact same checklist rules. Show the standard items, specific customer priorities and exceptions for the owner separately. The owner approves the checklist before handing it to a cleaner.
+
+03 — Create a Skill:
+Turn the workflow we have just agreed on into a reusable Skill named cleaning-job-checklist. Preserve the rules and separate the one-time customer input from the business reference. Include the three output sections and owner approval. Do not add any external action. Show the Skill instructions for review before installation. If this interface cannot install a Skill, give me the SKILL.md file.
+
+04 — Fresh chat test:
+Use the Skill instructions and the supplied current standard-services.md. For this run, read request-03.md only. Produce the draft checklist; do not rely on a previous conversation. Compare manually to the test criteria.
+
+05 — Fix and test:
+The Skill missed [specific item]. Update the instructions so the error is prevented. This update is only for the Skill, not the business service list unless I explicitly approve a permanent service change. Show both the change and the new version; rerun the previous tests.
+
+06 — One-time exception:
+For this particular job only, the owner has approved [named additional task]. Include it with an explicit job-only approval. Do not alter the standard-services.md file or approve any other exception.
